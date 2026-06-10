@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turbo C++ Binary Search Visualizer</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#e9f2ff;
+    color:#222;
+}
+
+header{
+    background:#1f3c88;
+    color:white;
+    padding:18px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.main{
+    display:flex;
+    flex-wrap:wrap;
+    padding:15px;
+    gap:15px;
+}
+
+.panel{
+    background:white;
+    border-radius:14px;
+    padding:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.left{
+    flex:1;
+    min-width:320px;
+}
+
+.right{
+    flex:1;
+    min-width:320px;
+}
+
+.code-box{
+    background:black;
+    color:#00ff66;
+    padding:15px;
+    border-radius:12px;
+    overflow:auto;
+    font-family:monospace;
+    line-height:1.7;
+    font-size:15px;
+}
+
+.code-line{
+    padding:3px 8px;
+    border-radius:6px;
+}
+
+.active-line{
+    background:#ffee58;
+    color:black;
+    font-weight:bold;
+}
+
+.array-container{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.number-box{
+    width:70px;
+    height:70px;
+    border-radius:12px;
+    border:4px solid #3498db;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+    background:white;
+    transition:0.4s;
+}
+
+.middle{
+    background:#ffe082;
+    border-color:#ff9800;
+    transform:scale(1.1);
+}
+
+.inactive{
+    opacity:0.3;
+}
+
+table{
+    margin:auto;
+    border-collapse:collapse;
+    width:100%;
+    max-width:350px;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#3498db;
+    color:white;
+}
+
+.controls{
+    text-align:center;
+    margin-top:20px;
+}
+
+button{
+    padding:12px 18px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    cursor:pointer;
+}
+
+#nextBtn{
+    background:#3498db;
+    color:white;
+}
+
+#resetBtn{
+    background:#e74c3c;
+    color:white;
+}
+
+#startBtn{
+    background:#27ae60;
+    color:white;
+}
+
+input{
+    padding:10px;
+    font-size:17px;
+    border-radius:10px;
+    border:2px solid #3498db;
+    margin:5px;
+}
+
+.message{
+    margin-top:20px;
+    background:#f7fbff;
+    padding:15px;
+    border-radius:12px;
+    font-size:22px;
+    min-height:100px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🔍 Turbo C++ Binary Search Visual Debugger
+</header>
+
+<div class="main">
+
+<div class="panel left">
+
+<h2>📘 What is Binary Search?</h2>
+
+<p>
+Binary Search is a fast searching method.
+It works only on a SORTED array.
+</p>
+
+<ul>
+<li>Find middle element</li>
+<li>If target is bigger → go RIGHT</li>
+<li>If target is smaller → go LEFT</li>
+<li>Keep dividing until found</li>
+</ul>
+
+<h3>🎯 Input</h3>
+
+<input type="text" id="arrayInput" value="1,3,5,7,9,11,13,15,17,19">
+
+<input type="number" id="targetInput" value="11">
+
+<br>
+
+<button id="startBtn">Start Simulation 🚀</button>
+
+<h3>📦 Array Visualization</h3>
+
+<div class="array-container" id="arrayContainer"></div>
+
+<div class="message" id="message"></div>
+
+</div>
+
+<div class="panel right">
+
+<h2>💻 Turbo C++ Code</h2>
+
+<div class="code-box" id="codeBox">
+
+<div class="code-line" id="l1">1. first = 0;</div>
+<div class="code-line" id="l2">2. last = 9;</div>
+<div class="code-line" id="l3">3. middle = (first+last)/2;</div>
+<div class="code-line" id="l4">4. while(first &lt;= last)</div>
+<div class="code-line" id="l5">5. if(arr[middle] &lt; num)</div>
+<div class="code-line" id="l6">6. first = middle+1;</div>
+<div class="code-line" id="l7">7. else if(arr[middle] == num)</div>
+<div class="code-line" id="l8">8. Number Found</div>
+<div class="code-line" id="l9">9. else</div>
+<div class="code-line" id="l10">10. last = middle-1;</div>
+<div class="code-line" id="l11">11. middle = (first+last)/2;</div>
+
+</div>
+
+<h2>📊 Variable Tracker</h2>
+
+<table>
+
+<tr>
+<th>Variable</th>
+<th>Value</th>
+</tr>
+
+<tr>
+<td>first</td>
+<td id="firstVal">0</td>
+</tr>
+
+<tr>
+<td>last</td>
+<td id="lastVal">0</td>
+</tr>
+
+<tr>
+<td>middle</td>
+<td id="middleVal">0</td>
+</tr>
+
+<tr>
+<td>arr[middle]</td>
+<td id="middleElement">0</td>
+</tr>
+
+</table>
+
+<div class="controls">
+<button id="nextBtn">Next Step ▶</button>
+<button id="resetBtn">Restart 🔄</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let numbers = [];
+let target = 0;
+
+let first = 0;
+let last = 0;
+let middle = 0;
+
+let finished = false;
+
+const arrayContainer = document.getElementById("arrayContainer");
+const message = document.getElementById("message");
+
+function clearHighlights(){
+
+    for(let i=1;i<=11;i++){
+        document.getElementById("l"+i).classList.remove("active-line");
+    }
+
+}
+
+function highlight(line){
+
+    clearHighlights();
+
+    document.getElementById("l"+line).classList.add("active-line");
+
+}
+
+function updateVariables(){
+
+    document.getElementById("firstVal").innerHTML = first;
+    document.getElementById("lastVal").innerHTML = last;
+    document.getElementById("middleVal").innerHTML = middle;
+
+    if(numbers[middle] !== undefined)
+        document.getElementById("middleElement").innerHTML = numbers[middle];
+
+}
+
+function renderArray(){
+
+    arrayContainer.innerHTML = "";
+
+    numbers.forEach((num,index)=>{
+
+        const box = document.createElement("div");
+
+        box.classList.add("number-box");
+
+        if(index < first || index > last){
+            box.classList.add("inactive");
+        }
+
+        if(index === middle){
+            box.classList.add("middle");
+        }
+
+        box.innerHTML = num;
+
+        arrayContainer.appendChild(box);
+
+    });
+
+}
+
+function startSimulation(){
+
+    const input = document.getElementById("arrayInput").value;
+
+    numbers = input
+        .split(",")
+        .map(x=>Number(x.trim()))
+        .filter(x=>!isNaN(x));
+
+    numbers.sort((a,b)=>a-b);
+
+    target = Number(document.getElementById("targetInput").value);
+
+    first = 0;
+    last = numbers.length - 1;
+
+    middle = Math.floor((first+last)/2);
+
+    finished = false;
+
+    updateVariables();
+    renderArray();
+
+    highlight(1);
+
+    message.innerHTML = `
+    🎯 We want to find <b>${target}</b><br><br>
+    First we calculate the middle position.
+    `;
+
+}
+
+function nextStep(){
+
+    if(finished){
+        return;
+    }
+
+    if(first > last){
+
+        message.innerHTML = `
+        ❌ Number not found in array.
+        `;
+
+        finished = true;
+
+        return;
+    }
+
+    middle = Math.floor((first+last)/2);
+
+    updateVariables();
+    renderArray();
+
+    highlight(5);
+
+    const middleValue = numbers[middle];
+
+    if(middleValue < target){
+
+        message.innerHTML = `
+        Is <b>${middleValue}</b> smaller than <b>${target}</b>?<br><br>
+        YES ✅<br>
+        Move RIGHT ➡
+        `;
+
+        highlight(6);
+
+        first = middle + 1;
+
+    }
+    else if(middleValue === target){
+
+        highlight(7);
+
+        message.innerHTML = `
+        🎉 FOUND IT 🎉<br><br>
+        Number <b>${target}</b> found at position <b>${middle+1}</b>
+        `;
+
+        highlight(8);
+
+        finished = true;
+
+    }
+    else{
+
+        highlight(9);
+
+        message.innerHTML = `
+        Is <b>${middleValue}</b> bigger than <b>${target}</b>?<br><br>
+        YES ✅<br>
+        Move LEFT ⬅
+        `;
+
+        highlight(10);
+
+        last = middle - 1;
+
+    }
+
+    middle = Math.floor((first+last)/2);
+
+    updateVariables();
+    renderArray();
+
+}
+
+document.getElementById("startBtn").addEventListener("click",startSimulation);
+
+document.getElementById("nextBtn").addEventListener("click",nextStep);
+
+document.getElementById("resetBtn").addEventListener("click",startSimulation);
+
+startSimulation();
+
+</script>
+
+</body>
+</html>
